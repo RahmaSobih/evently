@@ -15,61 +15,80 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
+  GlobalKey<FormState> formkey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Image.asset(
-              'assets/images/splash.png',
-              height: MediaQuery.sizeOf(context).height * 0.2,
-            ),
-            SizedBox(height: 24),
-            DefaultTextFormField(
-              hintText: 'Email',
-              controller: emailController,
-              prefixIconImageName: 'email',
-            ),
-            SizedBox(height: 16),
-            DefaultTextFormField(
-              hintText: 'Password',
-              controller: passwordController,
-              prefixIconImageName: 'password',
-            ),
-            SizedBox(height: 24),
-            DefaultElevatedButton(lable: 'Login', onPressed: login),
-            SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'Don’t Have Account ? ',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                TextButton(
-                  onPressed: () => Navigator.of(
-                    context,
-                  ).pushReplacementNamed(RegisterScreen.routeName),
-                  child: Text('Create Account'),
-                ),
-              ],
-            ),
-          ],
+        child: Form(
+          key: formkey,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Image.asset(
+                'assets/images/splash.png',
+                height: MediaQuery.sizeOf(context).height * 0.2,
+              ),
+              SizedBox(height: 24),
+              DefaultTextFormField(
+                hintText: 'Email',
+                controller: emailController,
+                prefixIconImageName: 'email',
+                validator: (value) {
+                  if (value == null || value.length < 5) {
+                    return 'Invalid Email';
+                  }
+                  return null;
+                },
+              ),
+              SizedBox(height: 16),
+              DefaultTextFormField(
+                hintText: 'Password',
+                controller: passwordController,
+                prefixIconImageName: 'password',
+                validator: (value) {
+                  if (value == null || value.length < 8) {
+                    return 'Password must be at least 8 char';
+                  }
+                  return null;
+                },
+                isPassword: true,
+              ),
+              SizedBox(height: 24),
+              DefaultElevatedButton(lable: 'Login', onPressed: login),
+              SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Don’t Have Account ? ',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  TextButton(
+                    onPressed: () => Navigator.of(
+                      context,
+                    ).pushReplacementNamed(RegisterScreen.routeName),
+                    child: Text('Create Account'),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
   void login() {
-    FirebaseService.login(
-      email: emailController.text,
-      password: passwordController.text,
-    ).then((user) {
-      Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
-    });
+    if (formkey.currentState!.validate()) {
+      FirebaseService.login(
+        email: emailController.text,
+        password: passwordController.text,
+      ).then((user) {
+        Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+      });
+    }
   }
 }
