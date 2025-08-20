@@ -3,6 +3,7 @@ import 'package:evently/firebase_service.dart';
 import 'package:evently/models/categery_model.dart';
 import 'package:evently/models/event_model.dart';
 import 'package:evently/tabs/home/tab_item.dart';
+import 'package:evently/ui_utils.dart';
 import 'package:evently/widgets/default_elevated_button.dart';
 import 'package:evently/widgets/default_text_form_field.dart';
 import 'package:flutter/material.dart';
@@ -30,156 +31,159 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(title: Text('Create Event')),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: Image.asset(
-                'assets/images/${selectedCategory.imageName}.png',
-                height: MediaQuery.sizeOf(context).height * 0.25,
-                width: double.infinity,
-                fit: BoxFit.fill,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: Image.asset(
+                  'assets/images/${selectedCategory.imageName}.png',
+                  height: MediaQuery.sizeOf(context).height * 0.25,
+                  width: double.infinity,
+                  fit: BoxFit.fill,
+                ),
               ),
             ),
-          ),
 
-          DefaultTabController(
-            length: CategoryModel.categories.length,
-            child: TabBar(
-              tabAlignment: TabAlignment.start,
-              isScrollable: true,
-              dividerColor: Colors.transparent,
-              indicatorColor: Colors.transparent,
-              labelPadding: EdgeInsets.only(right: 10),
-              padding: EdgeInsets.only(left: 16),
-              tabs: CategoryModel.categories
-                  .map(
-                    (category) => TabItem(
-                      label: category.name,
-                      icon: category.icon,
-                      isSelected:
-                          currentIndex ==
-                          CategoryModel.categories.indexOf(category),
-                      selectedForegroundColor: AppTheme.white,
-                      unSelectedForegroundColor: AppTheme.primary,
-                      selectedBackgroundColor: AppTheme.primary,
-                    ),
-                  )
-                  .toList(),
-              onTap: (index) {
-                if (currentIndex == index) return;
-                currentIndex = index;
-                selectedCategory = CategoryModel.categories[currentIndex];
-                setState(() {});
-              },
-            ),
-          ),
-          SizedBox(height: 8),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Form(
-              key: formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Title', style: textTheme.titleMedium),
-                  SizedBox(height: 8),
-                  DefaultTextFormField(
-                    hintText: 'Event Title',
-                    prefixIconImageName: 'title',
-                    controller: titleController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Title can not be empty';
-                      }
-                      return null;
-                    },
-                  ),
-                  SizedBox(height: 16),
-                  Text('Description', style: textTheme.titleMedium),
-                  SizedBox(height: 8),
-                  DefaultTextFormField(
-                    hintText: 'Event Description',
-                    controller: descriptionController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Description can not be empty';
-                      }
-                      return null;
-                    },
-                  ),
-                  SizedBox(height: 16),
-                  Row(
-                    children: [
-                      SvgPicture.asset('assets/icons/date.svg'),
-                      SizedBox(width: 10),
-                      Text('Event Date', style: textTheme.titleMedium),
-                      Spacer(),
-                      InkWell(
-                        onTap: () async {
-                          DateTime? date = await showDatePicker(
-                            context: context,
-                            firstDate: DateTime.now(),
-                            lastDate: DateTime.now().add(Duration(days: 365)),
-                            initialEntryMode: DatePickerEntryMode.calendarOnly,
-                          );
-                          if (date != null) {
-                            selectedDate = date;
-                            setState(() {});
-                          }
-                        },
-                        child: Text(
-                          selectedDate == null
-                              ? 'Choose Date'
-                              : dateFormat.format(selectedDate!),
-                          style: textTheme.titleMedium!.copyWith(
-                            color: AppTheme.primary,
-                          ),
-                        ),
+            DefaultTabController(
+              length: CategoryModel.categories.length,
+              child: TabBar(
+                tabAlignment: TabAlignment.start,
+                isScrollable: true,
+                dividerColor: Colors.transparent,
+                indicatorColor: Colors.transparent,
+                labelPadding: EdgeInsets.only(right: 10),
+                padding: EdgeInsets.only(left: 16),
+                tabs: CategoryModel.categories
+                    .map(
+                      (category) => TabItem(
+                        label: category.name,
+                        icon: category.icon,
+                        isSelected:
+                            currentIndex ==
+                            CategoryModel.categories.indexOf(category),
+                        selectedForegroundColor: AppTheme.white,
+                        unSelectedForegroundColor: AppTheme.primary,
+                        selectedBackgroundColor: AppTheme.primary,
                       ),
-                    ],
-                  ),
-                  SizedBox(height: 16),
-                  Row(
-                    children: [
-                      SvgPicture.asset('assets/icons/time.svg'),
-                      SizedBox(width: 10),
-                      Text('Event Time', style: textTheme.titleMedium),
-                      Spacer(),
-                      InkWell(
-                        onTap: () async {
-                          TimeOfDay? time = await showTimePicker(
-                            context: context,
-                            initialTime: TimeOfDay.now(),
-                          );
-                          if (time != null) {
-                            selectedTime = time;
-                            setState(() {});
-                          }
-                        },
-                        child: Text(
-                          selectedTime == null
-                              ? 'Choose Time'
-                              : selectedTime!.format(context),
-                          style: textTheme.titleMedium!.copyWith(
-                            color: AppTheme.primary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 24),
-                  DefaultElevatedButton(
-                    lable: 'Add Event',
-                    onPressed: createEvent,
-                  ),
-                ],
+                    )
+                    .toList(),
+                onTap: (index) {
+                  if (currentIndex == index) return;
+                  currentIndex = index;
+                  selectedCategory = CategoryModel.categories[currentIndex];
+                  setState(() {});
+                },
               ),
             ),
-          ),
-        ],
+            SizedBox(height: 8),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: Form(
+                key: formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Title', style: textTheme.titleMedium),
+                    SizedBox(height: 8),
+                    DefaultTextFormField(
+                      hintText: 'Event Title',
+                      prefixIconImageName: 'title',
+                      controller: titleController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Title can not be empty';
+                        }
+                        return null;
+                      },
+                    ),
+                    SizedBox(height: 16),
+                    Text('Description', style: textTheme.titleMedium),
+                    SizedBox(height: 8),
+                    DefaultTextFormField(
+                      hintText: 'Event Description',
+                      controller: descriptionController,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Description can not be empty';
+                        }
+                        return null;
+                      },
+                    ),
+                    SizedBox(height: 16),
+                    Row(
+                      children: [
+                        SvgPicture.asset('assets/icons/date.svg'),
+                        SizedBox(width: 10),
+                        Text('Event Date', style: textTheme.titleMedium),
+                        Spacer(),
+                        InkWell(
+                          onTap: () async {
+                            DateTime? date = await showDatePicker(
+                              context: context,
+                              firstDate: DateTime.now(),
+                              lastDate: DateTime.now().add(Duration(days: 365)),
+                              initialEntryMode:
+                                  DatePickerEntryMode.calendarOnly,
+                            );
+                            if (date != null) {
+                              selectedDate = date;
+                              setState(() {});
+                            }
+                          },
+                          child: Text(
+                            selectedDate == null
+                                ? 'Choose Date'
+                                : dateFormat.format(selectedDate!),
+                            style: textTheme.titleMedium!.copyWith(
+                              color: AppTheme.primary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 16),
+                    Row(
+                      children: [
+                        SvgPicture.asset('assets/icons/time.svg'),
+                        SizedBox(width: 10),
+                        Text('Event Time', style: textTheme.titleMedium),
+                        Spacer(),
+                        InkWell(
+                          onTap: () async {
+                            TimeOfDay? time = await showTimePicker(
+                              context: context,
+                              initialTime: TimeOfDay.now(),
+                            );
+                            if (time != null) {
+                              selectedTime = time;
+                              setState(() {});
+                            }
+                          },
+                          child: Text(
+                            selectedTime == null
+                                ? 'Choose Time'
+                                : selectedTime!.format(context),
+                            style: textTheme.titleMedium!.copyWith(
+                              color: AppTheme.primary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 24),
+                    DefaultElevatedButton(
+                      lable: 'Add Event',
+                      onPressed: createEvent,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -201,9 +205,14 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
         description: descriptionController.text,
         dateTime: dateTime,
       );
-      FirebaseService.createEvent(event).then((_) {
-        Navigator.of(context).pop();
-      });
+      FirebaseService.createEvent(event)
+          .then((_) {
+            Navigator.of(context).pop();
+            UiUtils.showSuccessMessage('Evene created successfully');
+          })
+          .catchError((_) {
+            UiUtils.showErrorMessage('failed to create event');
+          });
     }
   }
 }
