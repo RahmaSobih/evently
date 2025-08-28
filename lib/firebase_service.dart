@@ -49,6 +49,7 @@ class FirebaseService {
       id: credential.user!.uid,
       name: name,
       email: email,
+      favouriteEventsID: [],
     );
     CollectionReference<UserModel> userCollection = getUserCollection();
     await userCollection.doc(user.id).set(user);
@@ -70,4 +71,24 @@ class FirebaseService {
   }
 
   static Future<void> logout() => FirebaseAuth.instance.signOut();
+
+  static Future<void> addEventToFavourites(String eventId) async {
+    CollectionReference<UserModel> userCollection = getUserCollection();
+    DocumentReference<UserModel> userDoc = userCollection.doc(
+      FirebaseAuth.instance.currentUser!.uid,
+    );
+    return userDoc.update({
+      'favouriteEventsID': FieldValue.arrayUnion([eventId]),
+    });
+  }
+
+  static Future<void> deleteEventFromFavourites(String eventId) async {
+    CollectionReference<UserModel> userCollection = getUserCollection();
+    DocumentReference<UserModel> userDoc = userCollection.doc(
+      FirebaseAuth.instance.currentUser!.uid,
+    );
+    return userDoc.update({
+      'favouriteEventsID': FieldValue.arrayRemove([eventId]),
+    });
+  }
 }
