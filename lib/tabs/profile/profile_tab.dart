@@ -1,9 +1,11 @@
 import 'package:evently/app_theme.dart';
 import 'package:evently/auth/login_screen.dart';
 import 'package:evently/firebase_service.dart';
+import 'package:evently/provider/user_provider.dart';
 import 'package:evently/tabs/profile/profile_header.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class ProfileTab extends StatelessWidget {
   List<Language> languages = [
@@ -84,9 +86,14 @@ class ProfileTab extends StatelessWidget {
                 InkWell(
                   onTap: () {
                     FirebaseService.logout().then((_) {
-                      Navigator.of(
-                        context,
-                      ).pushReplacementNamed(LoginScreen.routeName);
+                      Navigator.of(context)
+                          .pushReplacementNamed(LoginScreen.routeName)
+                          .then(
+                            (_) => Provider.of<UserProvider>(
+                              context,
+                              listen: false,
+                            ).updateCurrentUser(null),
+                          );
                     });
                   },
                   child: Container(
