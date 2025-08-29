@@ -16,7 +16,7 @@ class UserModel {
         id: json['id'],
         name: json['name'],
         email: json['email'],
-        favouriteEventsID: json['favouriteEventsID'],
+        favouriteEventsID: (json['favouriteEventsID'] as List).cast<String>(),
       );
 
   Map<String, dynamic> toJson() => {
