@@ -1,0 +1,12 @@
+{
+     "login" : "Login",
+    "createAccount" : "Create Account",
+    "logout" : "Logout",
+    "email":" Email",
+    "password":"Password ",
+    "name": "Name",
+    "language":"Language",
+    "darkTheme":"Dark Theme",
+    "dontHaveAccount":"Don’t Have Account ? ",
+    "alreadyHaveAccount":"Already Have Account ?"
+}

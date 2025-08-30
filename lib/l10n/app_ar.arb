@@ -1,0 +1,12 @@
+{
+    "login" : "تسجيل الدخول",
+    "createAccount" : "إنشاء حساب",
+    "logout" : "تسجيل خروج",
+    "email":"البريد الالكتروني",
+    "password":"كلمة المرور",
+    "name": "الاسم",
+    "language":"اللغه",
+    "darkTheme":"الوضع الداكن",
+    "dontHaveAccount":"ليس عندك حساب ؟",
+    "alreadyHaveAccount":"بالفعل يوجد حساب؟"
+}

@@ -1,6 +1,7 @@
 import 'package:evently/auth/register_screen.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
+import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:evently/ui_utils.dart';
 import 'package:evently/widgets/default_elevated_button.dart';
@@ -38,7 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               SizedBox(height: 24),
               DefaultTextFormField(
-                hintText: 'Email',
+                hintText: AppLocalizations.of(context)!.email,
                 controller: emailController,
                 prefixIconImageName: 'email',
                 validator: (value) {
@@ -50,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               SizedBox(height: 16),
               DefaultTextFormField(
-                hintText: 'Password',
+                hintText: AppLocalizations.of(context)!.password,
                 controller: passwordController,
                 prefixIconImageName: 'password',
                 validator: (value) {
@@ -62,20 +63,23 @@ class _LoginScreenState extends State<LoginScreen> {
                 isPassword: true,
               ),
               SizedBox(height: 24),
-              DefaultElevatedButton(lable: 'Login', onPressed: login),
+              DefaultElevatedButton(
+                lable: AppLocalizations.of(context)!.login,
+                onPressed: login,
+              ),
               SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Don’t Have Account ? ',
+                    AppLocalizations.of(context)!.dontHaveAccount,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   TextButton(
                     onPressed: () => Navigator.of(
                       context,
                     ).pushReplacementNamed(RegisterScreen.routeName),
-                    child: Text('Create Account'),
+                    child: Text(AppLocalizations.of(context)!.createAccount),
                   ),
                 ],
               ),

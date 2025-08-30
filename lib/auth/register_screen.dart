@@ -1,6 +1,7 @@
 import 'package:evently/auth/login_screen.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/home_screen.dart';
+import 'package:evently/l10n/app_localizations.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:evently/ui_utils.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -39,7 +40,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               SizedBox(height: 24),
               DefaultTextFormField(
-                hintText: 'Name',
+                hintText: AppLocalizations.of(context)!.name,
                 controller: nameController,
                 prefixIconImageName: 'name',
                 validator: (value) {
@@ -51,7 +52,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               SizedBox(height: 16),
               DefaultTextFormField(
-                hintText: 'Email',
+                hintText: AppLocalizations.of(context)!.email,
                 controller: emailController,
                 prefixIconImageName: 'email',
                 validator: (value) {
@@ -63,7 +64,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               SizedBox(height: 16),
               DefaultTextFormField(
-                hintText: 'Password',
+                hintText: AppLocalizations.of(context)!.password,
                 controller: passwordController,
                 prefixIconImageName: 'password',
                 isPassword: true,
@@ -76,7 +77,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               SizedBox(height: 24),
               DefaultElevatedButton(
-                lable: 'Create Account',
+                lable: AppLocalizations.of(context)!.createAccount,
                 onPressed: register,
               ),
               SizedBox(height: 20),
@@ -84,14 +85,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Already Have Account ? ',
+                    AppLocalizations.of(context)!.alreadyHaveAccount,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   TextButton(
                     onPressed: () => Navigator.of(
                       context,
                     ).pushReplacementNamed(LoginScreen.routeName),
-                    child: Text('Login'),
+                    child: Text(AppLocalizations.of(context)!.login),
                   ),
                 ],
               ),
