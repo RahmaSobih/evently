@@ -3,6 +3,7 @@ import 'package:evently/auth/login_screen.dart';
 import 'package:evently/auth/register_screen.dart';
 import 'package:evently/home_screen.dart';
 import 'package:evently/provider/events_provider.dart';
+import 'package:evently/provider/settings_provider.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:evently/create_event_screen.dart';
@@ -17,6 +18,7 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => EventsProvider()..getEvents()),
         ChangeNotifierProvider(create: (_) => UserProvider()),
+        ChangeNotifierProvider(create: (_) => SettingsProvider()),
       ],
       child: EventlyApp(),
     ),
@@ -37,7 +39,7 @@ class EventlyApp extends StatelessWidget {
       initialRoute: LoginScreen.routeName,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.light,
+      themeMode: Provider.of<SettingsProvider>(context).themeMode,
     );
   }
 }

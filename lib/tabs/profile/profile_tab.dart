@@ -1,9 +1,9 @@
 import 'package:evently/app_theme.dart';
 import 'package:evently/auth/login_screen.dart';
 import 'package:evently/firebase_service.dart';
+import 'package:evently/provider/settings_provider.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:evently/tabs/profile/profile_header.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,6 +16,7 @@ class ProfileTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -30,7 +31,9 @@ class ProfileTab extends StatelessWidget {
                 Text(
                   'Language',
                   style: textTheme.titleLarge!.copyWith(
-                    color: AppTheme.black,
+                    color: settingsProvider.isDark
+                        ? AppTheme.white
+                        : AppTheme.black,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -69,15 +72,21 @@ class ProfileTab extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Light Theme',
+                      'Dark Theme',
                       style: textTheme.titleLarge!.copyWith(
-                        color: AppTheme.black,
+                        color: settingsProvider.isDark
+                            ? AppTheme.white
+                            : AppTheme.black,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     Switch(
-                      value: true,
-                      onChanged: (value) {},
+                      value: settingsProvider.isDark,
+                      onChanged: (isDark) {
+                        settingsProvider.changeTheme(
+                          isDark ? ThemeMode.dark : ThemeMode.light,
+                        );
+                      },
                       activeTrackColor: AppTheme.primary,
                     ),
                   ],

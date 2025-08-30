@@ -1,6 +1,7 @@
 import 'package:evently/app_theme.dart';
 import 'package:evently/models/categery_model.dart';
 import 'package:evently/provider/events_provider.dart';
+import 'package:evently/provider/settings_provider.dart';
 import 'package:evently/provider/user_provider.dart';
 import 'package:evently/tabs/home/tab_item.dart';
 import 'package:flutter/material.dart';
@@ -18,11 +19,14 @@ class _HomeHeaderState extends State<HomeHeader> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     EventsProvider eventsProvider = Provider.of<EventsProvider>(context);
+    SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
 
     return Container(
       padding: EdgeInsets.only(left: 16, bottom: 16),
       decoration: BoxDecoration(
-        color: AppTheme.primary,
+        color: settingsProvider.isDark
+            ? AppTheme.backgroundDark
+            : AppTheme.primary,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(24),
           bottomRight: Radius.circular(24),
@@ -60,9 +64,13 @@ class _HomeHeaderState extends State<HomeHeader> {
                     label: 'All',
                     icon: Icons.ac_unit_outlined,
                     isSelected: currentIndex == 0,
-                    selectedForegroundColor: AppTheme.primary,
+                    selectedForegroundColor: settingsProvider.isDark
+                        ? AppTheme.white
+                        : AppTheme.primary,
                     unSelectedForegroundColor: AppTheme.white,
-                    selectedBackgroundColor: AppTheme.white,
+                    selectedBackgroundColor: settingsProvider.isDark
+                        ? AppTheme.primary
+                        : AppTheme.white,
                   ),
                   ...CategoryModel.categories
                       .map(
@@ -72,9 +80,13 @@ class _HomeHeaderState extends State<HomeHeader> {
                           isSelected:
                               currentIndex ==
                               CategoryModel.categories.indexOf(Category) + 1,
-                          selectedForegroundColor: AppTheme.primary,
+                          selectedForegroundColor: settingsProvider.isDark
+                              ? AppTheme.white
+                              : AppTheme.primary,
                           unSelectedForegroundColor: AppTheme.white,
-                          selectedBackgroundColor: AppTheme.white,
+                          selectedBackgroundColor: settingsProvider.isDark
+                              ? AppTheme.primary
+                              : AppTheme.white,
                         ),
                       )
                       .toList(),
