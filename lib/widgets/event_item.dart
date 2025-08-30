@@ -1,7 +1,12 @@
+import 'dart:math';
+
 import 'package:evently/app_theme.dart';
 import 'package:evently/models/event_model.dart';
+import 'package:evently/provider/events_provider.dart';
+import 'package:evently/provider/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class EventItem extends StatelessWidget {
   EventModel event;
@@ -9,8 +14,11 @@ class EventItem extends StatelessWidget {
   EventItem(this.event);
   @override
   Widget build(BuildContext context) {
+    UserProvider userProvider = Provider.of<UserProvider>(context);
+    bool isFavourite = userProvider.checkIsFavourite(event.id);
     Size screenSize = MediaQuery.sizeOf(context);
     TextTheme textTheme = Theme.of(context).textTheme;
+
     return Stack(
       children: [
         ClipRRect(
@@ -68,9 +76,21 @@ class EventItem extends StatelessWidget {
                 ),
                 SizedBox(width: 8),
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    if (isFavourite) {
+                      userProvider.removeEventFromFavourite(event.id);
+                      Provider.of<EventsProvider>(
+                        context,
+                        listen: false,
+                      ).filterFavouriteEvents(
+                        userProvider.currentUser!.favouriteEventsID,
+                      );
+                    } else {
+                      userProvider.addEventToFavourite(event.id);
+                    }
+                  },
                   child: Icon(
-                    Icons.favorite,
+                    isFavourite ? Icons.favorite : Icons.favorite_outline,
                     size: 24,
                     color: AppTheme.primary,
                   ),
