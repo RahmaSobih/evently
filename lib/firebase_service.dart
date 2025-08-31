@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently/models/event_model.dart';
 import 'package:evently/models/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
 
 class FirebaseService {
   static CollectionReference<EventModel> getEventCollection() =>
@@ -90,5 +91,24 @@ class FirebaseService {
     return userDoc.update({
       'favouriteEventsID': FieldValue.arrayRemove([eventId]),
     });
+  }
+
+  static Future<void> updateEvent(EventModel event) {
+    CollectionReference<EventModel> eventCollection = getEventCollection();
+    DocumentReference<EventModel> eventDoc = eventCollection.doc(event.id);
+    return eventDoc.update({
+      'title': event.title,
+      'description': event.description,
+      'timestamp': event.dateTime,
+      'categoryID': event.categoryModel.id,
+      'categoryName': event.categoryModel.name,
+      'categoryImage': event.categoryModel.imageName,
+    });
+  }
+
+  static Future<void> deleteEvent(String eventId) async {
+    CollectionReference<EventModel> eventCollection = getEventCollection();
+    DocumentReference<EventModel> eventDoc = eventCollection.doc(eventId);
+    await eventDoc.delete();
   }
 }

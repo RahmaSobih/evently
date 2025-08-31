@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently/firebase_service.dart';
 import 'package:evently/models/categery_model.dart';
 import 'package:evently/models/event_model.dart';
@@ -7,6 +8,7 @@ class EventsProvider with ChangeNotifier {
   List<EventModel> allEvents = [];
   List<EventModel> displayEvents = [];
   List<EventModel> favouriteEvents = [];
+  bool isLoading = false;
 
   Future<void> getEvents() async {
     allEvents = await FirebaseService.getEvents();
@@ -29,6 +31,23 @@ class EventsProvider with ChangeNotifier {
     favouriteEvents = allEvents
         .where((event) => favouriteIds.contains(event.id))
         .toList();
+    notifyListeners();
+  }
+
+  Future<void> loadEvents() async {
+    isLoading = true;
+    notifyListeners();
+    try {
+      final snapshot = await FirebaseFirestore.instance
+          .collection('events')
+          .get();
+      final events = snapshot.docs
+          .map((doc) => EventModel.fromJson(doc.data()))
+          .toList();
+    } catch (e) {
+      print('Error loading');
+    }
+    isLoading = false;
     notifyListeners();
   }
 }
